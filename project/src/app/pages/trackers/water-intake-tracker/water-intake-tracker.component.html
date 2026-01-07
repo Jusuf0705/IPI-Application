@@ -1,0 +1,12 @@
+<div class="module">
+  <div class="top">
+    <h2>💧 Water Intake</h2>
+    <div class="stat">Danas: <strong>{{ ml }}</strong> ml</div>
+  </div>
+
+  <div class="buttons">
+    <button type="button" (click)="add(250)">+250 ml</button>
+    <button type="button" (click)="add(500)">+500 ml</button>
+    <button type="button" class="ghost" (click)="reset()">Reset</button>
+  </div>
+</div>

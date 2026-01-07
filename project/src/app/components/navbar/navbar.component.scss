@@ -1,0 +1,67 @@
+
+.legacy-header {
+  width: 80%;
+  margin: 0 auto;
+  background-color: white;
+
+  img {
+    margin: 10px 0 10px 30px;
+  }
+}
+
+.ng-nav {
+  background-color: #c30f10;
+  padding: 0;
+  width: 100%;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0; 
+  }
+
+  li {
+    display: inline-block;
+  }
+
+  a,
+  a:hover,
+  a:visited,
+  a:active {
+    color: white;
+    padding: 10px 20px;
+    display: inline-block;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: normal;
+  }
+
+  a:hover,
+  a.active {
+    text-decoration: underline;
+  }
+
+  li.right {
+    float: right;
+  }
+
+  .logout {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: normal;
+  }
+
+  .logout:hover {
+    text-decoration: underline;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+}

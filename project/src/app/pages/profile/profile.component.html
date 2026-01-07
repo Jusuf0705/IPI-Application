@@ -1,0 +1,49 @@
+<article class="profile-page">
+
+  <div class="loading" *ngIf="loading">Učitavam profil...</div>
+
+  <div class="error" *ngIf="!loading && error">
+    <strong>{{ error }}</strong>
+    <div class="hint">
+      Provjeri Firestore kolekciju <span class="mono">users</span> i da dokument ima ID isti kao UID korisnika.
+    </div>
+  </div>
+
+  <ng-container *ngIf="!loading && profile as p">
+    <header class="profile-header">
+      <h1 class="fullName">{{ p.fullName && p.fullName.trim() ? p.fullName : '-' }}</h1>
+      <div class="nameLine"></div>
+    </header>
+
+    <section class="card">
+      <div class="rows">
+        <div class="row">
+          <div class="label">Email</div>
+          <div class="value">{{ p.email || '-' }}</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Role</div>
+          <div class="value">{{ p.role || '-' }}</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Theme</div>
+          <div class="value">{{ p.theme || '-' }}</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Created at</div>
+          <div class="value">{{ createdAtText }}</div>
+        </div>
+
+        <div class="row">
+          <div class="label">UID</div>
+          <div class="value mono">{{ p.uid }}</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="legacy-footer">© Internacionalna poslovno-informaciona akademija Tuzla</footer>
+  </ng-container>
+</article>

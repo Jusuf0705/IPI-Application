@@ -1,0 +1,31 @@
+<div class="module">
+  <div class="top">
+    <h2>📝 Daily Reflection</h2>
+    <button type="button" (click)="saveToday()">Save today</button>
+  </div>
+
+  <div class="form">
+    <label>
+      Šta je bilo dobro danas?
+      <textarea [(ngModel)]="good" rows="2"></textarea>
+    </label>
+
+    <label>
+      Šta popravljam sutra?
+      <textarea [(ngModel)]="better" rows="2"></textarea>
+    </label>
+  </div>
+
+  <div class="history" *ngIf="history.length; else empty">
+    <div class="hrow" *ngFor="let h of history">
+      <button type="button" class="dateBtn" (click)="loadFromHistory(h.date)">
+        {{ h.date }}
+      </button>
+      <button type="button" class="ghost" (click)="remove(h.date)">✕</button>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">Nema unosa. Upisi refleksiju i klikni “Save today”.</div>
+  </ng-template>
+</div>

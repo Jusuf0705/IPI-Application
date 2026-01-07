@@ -1,0 +1,24 @@
+<div class="module">
+  <div class="top">
+    <h2>✅ Habit Tracker</h2>
+  </div>
+
+  <div class="row">
+    <input [(ngModel)]="title" placeholder="Npr. Učenje Angulara" />
+    <button type="button" (click)="add()">Add</button>
+  </div>
+
+  <ul class="list" *ngIf="habits.length; else empty">
+    <li *ngFor="let h of habits" [class.done]="h.done">
+      <label>
+        <input type="checkbox" [checked]="h.done" (change)="toggle(h)" />
+        <span>{{ h.title }}</span>
+      </label>
+      <button type="button" class="ghost" (click)="remove(h.id)">✕</button>
+    </li>
+  </ul>
+
+  <ng-template #empty>
+    <div class="empty">Nema navika. Dodaj prvu naviku.</div>
+  </ng-template>
+</div>

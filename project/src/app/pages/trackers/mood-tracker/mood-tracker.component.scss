@@ -1,0 +1,28 @@
+.module { border:2px solid #000; border-radius:14px; padding:12px; background:#fff; color:#000; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+h2 { margin:0; font-size:18px; }
+.top button { border:1px solid #000; background:#fff; color:#000; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+
+.moods { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+.moods button {
+  border:2px solid #000; background:#fff; color:#000; padding:8px 12px;
+  border-radius:12px; cursor:pointer; font-size:18px;
+}
+.moods button.on { background:#eaffea; }
+
+.history { margin-top:10px; display:grid; gap:8px; }
+.row { border:1px solid #000; border-radius:12px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.date { font-weight:700; }
+.mood { font-size:18px; }
+.ghost {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-weight: 900;
+  color: #000;
+}
+
+.ghost:hover {
+  color: #c30f10;
+}
+.empty { margin-top:10px; opacity:0.85; }

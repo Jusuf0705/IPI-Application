@@ -1,0 +1,47 @@
+<article class="profile-page">
+
+  <section class="intro">
+    <h1 class="pageTitle">My Trackers</h1>
+    <div class="pageSubtitle">Klikom na kartitu upravljaš prikazom trackera, a uključeni trackeri se prikazuju ispod. Upravljaj svojim trekerima. </div>
+  </section>
+
+   <section class="card">
+    <div class="grid">
+      <button
+        type="button"
+        class="tcard"
+        *ngFor="let c of cards"
+        [class.on]="enabled[c.key]"
+        (click)="toggle(c.key)"
+      >
+        <div class="icon">{{ c.icon }}</div>
+
+        <div class="meta">
+          <div class="title">{{ c.title }}</div>
+          <div class="desc">{{ c.desc }}</div>
+        </div>
+
+        <div class="pill">{{ enabled[c.key] ? 'ON' : 'OFF' }}</div>
+      </button>
+    </div>
+  </section>
+
+  <section
+    class="card"
+    *ngIf="enabled.water || enabled.habits || enabled.tasks || enabled.mood || enabled.gratitude || enabled.reflection"
+  >
+    <h2>Enabled modules</h2>
+
+    <div class="modules">
+      <app-water-intake-tracker *ngIf="enabled.water" [userId]="userId"></app-water-intake-tracker>
+      <app-habit-tracker *ngIf="enabled.habits" [userId]="userId"></app-habit-tracker>
+      <app-task-planner *ngIf="enabled.tasks" [userId]="userId"></app-task-planner>
+      <app-mood-tracker *ngIf="enabled.mood" [userId]="userId"></app-mood-tracker>
+      <app-gratitude-journal *ngIf="enabled.gratitude" [userId]="userId"></app-gratitude-journal>
+      <app-daily-reflection *ngIf="enabled.reflection" [userId]="userId"></app-daily-reflection>
+    </div>
+  </section>
+
+</article>
+
+<footer class="legacy-footer">© Internacionalna poslovno-informaciona akademija Tuzla</footer>

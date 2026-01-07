@@ -1,0 +1,46 @@
+<article class="student-fun-zone">
+  <header class="page-head">
+    <div class="head-row">
+      <h1>Student Fun Zone</h1>
+
+      <nav class="tabs" aria-label="Alati">
+        <button
+          type="button"
+          class="tab"
+          [class.active]="activeTool === 'whiteboard'"
+          (click)="setTool('whiteboard')"
+        >
+          White Board
+        </button>
+
+        <button
+          type="button"
+          class="tab"
+          [class.active]="activeTool === 'kanban'"
+          (click)="setTool('kanban')"
+        >
+          Kanban Board
+        </button>
+
+        <button
+          type="button"
+          class="tab"
+          [class.active]="activeTool === 'visionboard'"
+          (click)="setTool('visionboard')"
+        >
+          Vision Board
+        </button>
+      </nav>
+    </div>
+
+    
+  </header>
+
+  <section class="tool-host">
+    <app-whiteboard *ngIf="activeTool === 'whiteboard'"></app-whiteboard>
+    <app-kanban *ngIf="activeTool === 'kanban'"></app-kanban>
+    <app-visionboard *ngIf="activeTool === 'visionboard'"></app-visionboard>
+  </section>
+</article>
+
+<footer class="legacy-footer">© Internacionalna poslovno-informaciono akademija Tuzla</footer>

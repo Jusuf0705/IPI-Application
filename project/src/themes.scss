@@ -1,0 +1,62 @@
+:root {
+  --page-bg: #7b7775;
+  --surface: #ffffff;
+  --text: #484645;
+  --accent: #c30f10;
+  --nav-bg: #c30f10;
+  --nav-text: #ffffff;
+}
+
+[data-theme='green'] {
+  --page-bg: #2f6b3c;
+  --surface: #ffffff;
+  --text: #ffffff;
+  --accent: #1f7a3b;
+  --nav-bg: #1f7a3b;
+  --nav-text: #ffffff;
+}
+
+[data-theme='blue'] {
+  --page-bg: #244a9b;
+  --surface: #ffffff;
+  --text: #000;
+  --accent: #244a9b;
+  --nav-bg: #244a9b;
+  --nav-text: #ffffff;
+}
+
+[data-theme='pink'] {
+  --page-bg: #b84b7a;
+  --surface: #ffffff;
+  --text: #ffffff;
+  --accent: #b84b7a;
+  --nav-bg: #b84b7a;
+  --nav-text: #ffffff;
+}
+
+[data-theme='orange'] {
+  --page-bg: #c96a1b;
+  --surface: #ffffff;
+  --text: #ffffff;
+  --accent: #c96a1b;
+  --nav-bg: #c96a1b;
+  --nav-text: #ffffff;
+}
+
+[data-theme='dark'] {
+  --page-bg: #121212;
+  --surface: #1e1e1e;
+  --text: #ffffff;
+  --accent: #ff3b3b;
+  --nav-bg: #1e1e1e;
+  --nav-text: #e7e7e7;
+}
+
+[data-theme='cyberpunk'] {
+  --page-bg: #0b0b12;
+  --surface: #12121c;
+  --text: #ffffff;
+  --accent: #00f5ff;
+  --nav-bg: #ff2bd6;
+  --nav-text: #0b0b12;
+}

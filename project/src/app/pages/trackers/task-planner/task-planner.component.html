@@ -1,0 +1,22 @@
+<div class="module">
+  <h2>🧩 Task Planner</h2>
+
+  <div class="row">
+    <input [(ngModel)]="title" placeholder="Npr. Završiti vježbu 4" />
+    <button type="button" (click)="add()">Add</button>
+  </div>
+
+  <ul class="list" *ngIf="tasks.length; else empty">
+    <li *ngFor="let t of tasks" [class.done]="t.done">
+      <label>
+        <input type="checkbox" [checked]="t.done" (change)="toggle(t)" />
+        <span>{{ t.title }}</span>
+      </label>
+      <button type="button" class="ghost" (click)="remove(t.id)">✕</button>
+    </li>
+  </ul>
+
+  <ng-template #empty>
+    <div class="empty">Nema taskova. Dodaj prvi task.</div>
+  </ng-template>
+</div>

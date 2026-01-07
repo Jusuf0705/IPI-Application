@@ -1,0 +1,117 @@
+<section class="kanban-wrap">
+  <div class="buttons-wrap">
+    <div class="buttons">
+      <button type="button" (click)="openAddModal()">Dodaj zadatak</button>
+      <button type="button" (click)="saveBoard()">Snimi</button>
+      <button type="button" (click)="openClearModal()">Očisti ploču</button>
+    </div>
+  </div>
+
+  <div class="modal" [class.show]="isAddModalOpen" (click)="onBackdropClick($event, 'add')">
+    <div class="modal-content">
+      <h3>Dodaj zadatak</h3>
+
+      <input
+        type="text"
+        [(ngModel)]="taskText"
+        placeholder="Vaš zadatak..."
+        (keydown.enter)="addTask()"
+        autofocus
+      />
+
+      <div class="modal-buttons">
+        <button type="button" (click)="addTask()">Dodaj</button>
+        <button type="button" (click)="closeAddModal()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" [class.show]="isClearModalOpen" (click)="onBackdropClick($event, 'clear')">
+    <div class="modal-content">
+      <h3>Očisti cijelu ploču?</h3>
+      <p>Ova se radnja ne može poništiti.</p>
+
+      <div class="modal-buttons">
+        <button type="button" class="danger" (click)="clearBoard()">Očisti</button>
+        <button type="button" (click)="closeClearModal()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="column" data-status="todo">
+      <h2>To Do</h2>
+
+      <div class="taskList" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'todo')">
+        <div
+          class="task"
+          *ngFor="let t of tasks.todo; trackBy: trackById"
+          draggable="true"
+          (dragstart)="onDragStart(t.id)"
+          (dragend)="onDragEnd()"
+        >
+          <span class="taskText">{{ t.text }}</span>
+
+          <button
+            type="button"
+            class="taskDelete"
+            title="Obriši"
+            (click)="deleteTask(t.id); $event.stopPropagation()"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="column" data-status="progress">
+      <h2>In Progress</h2>
+
+      <div class="taskList" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'progress')">
+        <div
+          class="task"
+          *ngFor="let t of tasks.progress; trackBy: trackById"
+          draggable="true"
+          (dragstart)="onDragStart(t.id)"
+          (dragend)="onDragEnd()"
+        >
+          <span class="taskText">{{ t.text }}</span>
+
+          <button
+            type="button"
+            class="taskDelete"
+            title="Obriši"
+            (click)="deleteTask(t.id); $event.stopPropagation()"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="column" data-status="done">
+      <h2>Done</h2>
+
+      <div class="taskList" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'done')">
+        <div
+          class="task"
+          *ngFor="let t of tasks.done; trackBy: trackById"
+          draggable="true"
+          (dragstart)="onDragStart(t.id)"
+          (dragend)="onDragEnd()"
+        >
+          <span class="taskText">{{ t.text }}</span>
+
+          <button
+            type="button"
+            class="taskDelete"
+            title="Obriši"
+            (click)="deleteTask(t.id); $event.stopPropagation()"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

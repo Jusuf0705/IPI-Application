@@ -1,0 +1,80 @@
+<section class="vision-wrap" lang="bs">
+  
+  <div class="toolbar">
+    <button type="button" (click)="addNote()">+ Post It</button>
+
+    <button type="button" (click)="addImageFlow()">+ Slika</button>
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      hidden
+      (change)="onFileSelected($event)"
+    />
+
+    <button type="button" (click)="addQuote()">+ Citat</button>
+    <button type="button" (click)="saveBoard()">Snimi</button>
+    <button type="button" (click)="clearBoard()">Očisti ploču</button>
+  </div>
+
+  <div
+    #boardEl
+    id="board"
+    class="board"
+    [style.backgroundImage]="'url(' + boardBg + ')'"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointercancel)="onPointerUp()"
+    (pointerleave)="onPointerUp()"
+  >
+    @for (item of items; track trackById($index, item)) {
+      <div
+        [class]="'item ' + item.className"
+        [style.left.px]="item.left"
+        [style.top.px]="item.top"
+        (pointerdown)="onPointerDown($event, item)"
+      >
+        <button
+          type="button"
+          class="delete-btn"
+          title="Obriši"
+          (click)="removeItem(item.id); $event.stopPropagation()"
+        >
+          ✕
+        </button>
+
+        @if (item.type === 'note') {
+          <div
+            class="content"
+            contenteditable="true"
+            dir="ltr"
+            spellcheck="false"
+            autocapitalize="off"
+            (pointerdown)="$event.stopPropagation()"
+            (blur)="onEditableBlur($event, item)"
+          >
+            {{ item.text }}
+          </div>
+        }
+
+        @if (item.type === 'quote') {
+          <div
+            class="content"
+            contenteditable="true"
+            dir="ltr"
+            spellcheck="false"
+            autocapitalize="off"
+            (pointerdown)="$event.stopPropagation()"
+            (blur)="onEditableBlur($event, item)"
+          >
+            {{ item.text }}
+          </div>
+        }
+
+        @if (item.type === 'image') {
+          <img [src]="item.src" alt="Pinned image" draggable="false" />
+        }
+      </div>
+    }
+  </div>
+</section>

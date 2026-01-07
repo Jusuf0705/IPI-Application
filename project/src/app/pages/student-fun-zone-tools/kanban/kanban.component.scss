@@ -1,0 +1,191 @@
+:host {
+  display: block;
+}
+
+.kanban-wrap {
+  font-family: Arial, sans-serif;
+  background: #ffffff; 
+  margin: 0;
+  padding: 20px 40px;
+  text-align: center;
+}
+
+.buttons-wrap {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 20px;          
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+
+  display: flex;      
+  gap: 10px;
+
+  margin: 10px 0 14px;
+  position: relative;
+  z-index: 2;
+
+  flex-wrap: wrap;       
+  justify-content: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  padding: 0;        
+  background: none;  
+  border: 12px;      
+  box-shadow: none;  
+}
+
+
+button {
+  padding: 8px 12px;
+  border: none;
+  background: var(--accent); 
+  color: var(--text);               
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.board {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: nowrap; 
+}
+
+.column {
+  background: #ffffff;
+  width: calc(33.333% - 11px); 
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+.column h2 {
+  margin-top: 0;
+}
+
+.taskList {
+  min-height: 200px;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.task {
+  background: #fff7a8;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  cursor: grab;
+  user-select: none;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+}
+
+.taskText {
+  text-align: left;
+  flex: 1;
+}
+
+.taskDelete {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.12);
+  color: #111;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.taskDelete:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.taskDelete:active {
+  transform: scale(0.95);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 320px;
+  margin: 14% auto;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+}
+
+.modal-content p {
+  margin: 8px 0 0;
+  opacity: 0.85;
+}
+
+.modal-content input {
+  width: 92%;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #dcdcdc;
+  outline: none;
+}
+
+.modal-content input:focus {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.modal-buttons {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-buttons .danger {
+  background: var(--accent);
+}
+
+.modal-buttons .danger:hover {
+  filter: brightness(0.92);
+}

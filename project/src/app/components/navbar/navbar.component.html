@@ -1,0 +1,33 @@
+<header class="legacy-header">
+  <a routerLink="/profile">
+    <img src="slike/logo-ipi.png" alt="Kursevi IPI" />
+  </a>
+
+  <nav class="ng-nav">
+    <ul>
+      <li>
+        <a routerLink="/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Profil
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/student-fun-zone" routerLinkActive="active">
+          Student Fun Zone
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/my-trackers" routerLinkActive="active">
+          Trackeri
+        </a>
+      </li>
+
+      <li class="right">
+        <button type="button" class="logout" (click)="logout()">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

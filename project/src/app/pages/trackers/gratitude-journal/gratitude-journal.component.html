@@ -1,0 +1,23 @@
+<div class="module">
+  <h2>🙏 Gratitude Journal</h2>
+
+  <textarea [(ngModel)]="text" rows="3" placeholder="Danas sam zahvalan na..."></textarea>
+
+  <div class="actions">
+    <button type="button" (click)="add()">Add entry</button>
+  </div>
+
+  <div class="list" *ngIf="entries.length; else empty">
+    <div class="item" *ngFor="let e of entries">
+      <div class="head">
+        <span class="date">{{ e.date }}</span>
+        <button type="button" class="ghost" (click)="remove(e.id)">✕</button>
+      </div>
+      <div class="text">{{ e.text }}</div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">Nema unosa. Dodaj prvi zapis.</div>
+  </ng-template>
+</div>

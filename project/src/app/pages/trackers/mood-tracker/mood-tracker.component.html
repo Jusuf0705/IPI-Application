@@ -1,0 +1,29 @@
+<div class="module">
+  <div class="top">
+    <h2>🙂 Mood Tracker</h2>
+    <button type="button" (click)="saveToday()">Save today</button>
+  </div>
+
+  <div class="moods">
+    <button
+      type="button"
+      *ngFor="let m of moods"
+      (click)="selected = m"
+      [class.on]="selected === m"
+    >
+      {{ m }}
+    </button>
+  </div>
+
+  <div class="history" *ngIf="history.length; else empty">
+    <div class="row" *ngFor="let h of history">
+      <span class="date">{{ h.date }}</span>
+      <span class="mood">{{ h.mood }}</span>
+      <button type="button" class="ghost" (click)="remove(h.date)">✕</button>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">Nema unosa. Klikni “Save today”.</div>
+  </ng-template>
+</div>
